@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Sorry Swamini 😊</title>
+  <style>
+    body {
+      background: linear-gradient(to right, #a1c4fd, #c2e9fb);
+      text-align: center;
+      font-family: Arial;
+      padding-top: 100px;
+      overflow: hidden;
+      color: #333;
+    }
+
+    h1 {
+      font-size: 36px;
+    }
+
+    p {
+      font-size: 18px;
+    }
+
+    #buttons {
+      margin-top: 40px;
+      position: relative;
+      height: 200px;
+    }
+
+    button {
+      padding: 12px 25px;
+      font-size: 18px;
+      border: none;
+      border-radius: 20px;
+      cursor: pointer;
+      position: absolute;
+    }
+
+    #yes {
+      background: #4CAF50;
+      color: white;
+      left: 40%;
+    }
+
+    #no {
+      background: #f44336;
+      color: white;
+      left: 55%;
+    }
+
+    #message {
+      display: none;
+      font-size: 24px;
+      margin-top: 30px;
+      animation: fadeIn 1s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+      from {opacity: 0;}
+      to {opacity: 1;}
+    }
+
+    .confetti {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      background: red;
+      top: 0;
+      animation: fall 3s linear infinite;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(600px) rotate(360deg);
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <h1>Hey Swamini, I'm really sorry 🙁</h1>
+
+  <p>
+    I know I made you wait and that wasn’t right.  
+    I should’ve called earlier.  
+    I really value our friendship.
+  </p>
+
+  <h2>Will you forgive me? 😊</h2>
+
+  <div id="buttons">
+    <button id="yes" onclick="forgive()">Yes 👍</button>
+    <button id="no" onclick="firstNo()" onmouseover="moveNo()">No 😅</button>
+  </div>
+
+  <div id="message"></div>
+
+  <script>
+    let firstClick = true;
+
+    function firstNo() {
+      if (firstClick) {
+        document.getElementById("message").style.display = "block";
+        document.getElementById("message").innerHTML =
+          "Okay… I understand 😅 but at least give me one chance to fix it 🙏";
+        firstClick = false;
+      }
+    }
+
+    function moveNo() {
+      if (!firstClick) {
+        var noBtn = document.getElementById("no");
+        var x = Math.random() * 300;
+        var y = Math.random() * 150;
+        noBtn.style.left = x + "px";
+        noBtn.style.top = y + "px";
+      }
+    }
+
+    function forgive() {
+      document.getElementById("buttons").style.display = "none";
+
+      let msg = document.getElementById("message");
+      msg.style.display = "block";
+      msg.innerHTML =
+        "🎉 Yay! Thanks Swamini 😊<br><br>Friendship restored 🤝<br>I’ll make sure I don’t repeat this again!";
+
+      createConfetti();
+    }
+
+    function createConfetti() {
+      for (let i = 0; i < 50; i++) {
+        let confetti = document.createElement("div");
+        confetti.classList.add("confetti");
+
+        confetti.style.left = Math.random() * window.innerWidth + "px";
+        confetti.style.background =
+          "hsl(" + Math.random() * 360 + ", 100%, 50%)";
+
+        confetti.style.animationDuration = (Math.random() * 2 + 2) + "s";
+
+        document.body.appendChild(confetti);
+      }
+    }
+  </script>
+
+</body>
+</html>
